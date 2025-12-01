@@ -1,0 +1,143 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root{
+    --primary: #FFF0F5;
+    --primary-accent: #FFB6C1;
+    --secondary-accent: #D21F4B;
+    --contrast: #587B60;
+    --charcoal-black: #333333;
+}
+
+body{
+    background-color: var(--primary-accent);
+}
+nav{
+    background-color: var(--primary-accent);
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-right: 30px;
+    box-shadow: #D21F4B 0px 0px 10px 1px;
+    height: 70px;
+}
+.logo{
+    width: 70px;
+    margin-right: auto;
+    margin-left: 30px;
+}
+.content a{
+    text-decoration: none;
+    color: var(--contrast);
+    font-size: 20px;
+    font-family: sans-serif;
+    font-weight: 600;
+    margin-left: 20px;
+}
+#active-sidebar{
+    display: none;
+}
+.open, .close{
+    display: none;
+}
+
+@media(max-width: 545px){
+    .content{
+        height: 100%;
+        position: fixed;
+        right: -200%;
+        top: 0;
+        width: 50%;
+        flex-direction: column;
+        display: flex;
+        background-color: var(--primary-accent);
+        padding-top: 25px;
+        gap: 10px;
+        transition: .2s ease-in-out;
+        border-left: var(--secondary-accent) solid 3px;
+    }
+    .close,.open{
+        display: flex;
+        padding-left: 20px;
+        gap: 3px;
+        flex-direction: column;
+        margin-top: 10px;
+        
+    }
+    .close{
+        margin-bottom: 30px;
+        margin-top: 0;
+    }
+
+    #active-sidebar:checked ~ .content{
+        right: 0;
+    } 
+    .bar{
+        width: 23px;
+        height: 3px;
+        background-color: var(--contrast);
+        
+        
+    }
+    .closebar{
+        rotate: 40deg;
+        position: fixed;
+    }
+    .closebar1{
+        rotate: 140deg;
+        position: fixed;
+    }
+    nav{
+        height: 50px;
+    }
+    .logo{
+        width:  50px;
+    }
+    .content a {
+        font-size: 25px;
+    }
+}
+
+h1,h2{
+    text-align: center;
+    font-family: sans-serif;
+    margin-top: 30px;
+    color: var(--charcoal-black);
+    font-size: clamp(1.7rem, 3vw, 3rem);
+}
+h2{
+    margin-top: 10px;
+    font-weight: 100;
+    font-size: medium;
+}
+.bannerimg{
+    width: clamp(2rem, 90%, 800px);
+    object-fit: cover;
+    display: flex;
+    justify-self: center;
+    margin-top: 20px;
+    border: 2px var(--secondary-accent) solid;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.bannerimg img{
+    width: 100%;
+}
+
+.collagecontainer{
+    width: clamp(2rem, 90%, 90rem);
+    height: 400px;
+    border: #333333 2px solid ;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    
+}
+.collageimg{
+    width: 200px;
+    object-fit: cover;
+    height: auto;
+
+}
